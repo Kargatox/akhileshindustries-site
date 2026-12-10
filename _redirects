@@ -1,0 +1,21 @@
+# Old PHP URLs keep working: served from the static .html file (200 = rewrite, URL unchanged)
+/index.php  /index.html  200
+/about.php  /about.html  200
+/angle-laser-cutting-services-in-pune.php  /angle-laser-cutting-services-in-pune.html  200
+/bending.php  /bending.html  200
+/channel-laser-cutting-services-in-pune.php  /channel-laser-cutting-services-in-pune.html  200
+/cnc-laser-cutting-services-in-pune.php  /cnc-laser-cutting-services-in-pune.html  200
+/contact.php  /contact.html  200
+/fabrication.php  /fabrication.html  200
+/gallery.php  /gallery.html  200
+/laser-sheet-metal-cutting-2kw.php  /laser-sheet-metal-cutting-2kw.html  200
+/laser-sheet-metal-cutting-6kw.php  /laser-sheet-metal-cutting-6kw.html  200
+/laser-tube-cutting.php  /laser-tube-cutting.html  200
+/mild-steel-laser-cutting-services-in-pune.php  /mild-steel-laser-cutting-services-in-pune.html  200
+/pipe-laser-cutting-services-in-pune.php  /pipe-laser-cutting-services-in-pune.html  200
+/rectangle-tube-laser-cutting-services-in-pune.php  /rectangle-tube-laser-cutting-services-in-pune.html  200
+/sheet-metal-laser-cutting-in-pune.php  /sheet-metal-laser-cutting-in-pune.html  200
+/square-tube-laser-cutting-services-in-pune.php  /square-tube-laser-cutting-services-in-pune.html  200
+/stainless-steel-laser-cutting-services-in-pune.php  /stainless-steel-laser-cutting-services-in-pune.html  200
+/tube-laser-cutting-in-pune.php  /tube-laser-cutting-in-pune.html  200
+/clients.php  /  301

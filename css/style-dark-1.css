@@ -1,0 +1,229 @@
+:root {
+  --dark-color1: #111111;
+  --dark-color2: #232323;
+  --dark-color3: #343434;
+  --dark-color4: #212529;
+}
+
+body,
+.header-style-three .header-top,
+.sticky-header.fixed-header,
+.page-wrapper,
+.booking-form .select2-container--default .select2-selection--single,
+.booking-form input:not([type=submit]),
+.booking-form textarea,
+.booking-form select,
+.pricing-section,
+.pricing-block .inner-box .content,
+.pricing-block .inner-box:after,
+.testimonial__wrp,
+.news-block-seven .inner-box,
+.header-style-two .header-lower,
+.booking-section.style-two.style-bg,
+.process-block-two .title-box,
+.client-block .image,
+.faqs-section.style-two .accordion-box.style-two,
+.accordion-box .block,
+.about-section-seven,
+.about-section-seven .image-column .info-box,
+.about-section-seven .fun-fact-two .fact-counter,
+.service-section-four {
+  background-color: var(--dark-color1);
+}
+
+.about-section-seven .skills .skill-item .skill-bar .bar-inner {
+  background: var(--dark-color1);
+}
+
+.banner-section-three .slide-item .bg-image:before,
+.faqs-section.style-two .bg-image1:before {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.process-block-two .title-box::before {
+  border-top-color: var(--dark-color1);
+}
+
+.bg-dark {
+  background-color: #000;
+}
+
+.border-dark-color1,
+.pricing-block .inner-box .content,
+.pricing-block-three .inner-box,
+.about-section-seven .image-column .image-2,
+.pricing-block-three .inner-box .content .feature-list li,
+.default-navs .owl-next,
+.default-navs .owl-prev {
+  border-color: var(--dark-color1);
+}
+
+.bg-dark-color2,
+.header-style-one .header-lower.style-light .main-box,
+.blockquote-style-two:before,
+.news-block .inner-box .content .post-meta,
+.pricing-block .inner-box .feature-list li.colored,
+.testimonial-area,
+.pricing-section.style-two,
+.process-block-two .inner-box,
+.pricing-block-three .inner-box,
+.service-block-four .inner-box .content .feature-list li.colored {
+  background-color: var(--dark-color2);
+}
+
+.about-section-seven .content-column .content-box .skills .skill-item .skill-bar .bar-inner .bar {
+  background-color: var(--theme-color1);
+}
+
+.border-color-dark2 .booking-form .select2-container--default .select2-selection--single,
+.booking-form input:not([type=submit]),
+.booking-form textarea,
+.booking-form select,
+.booking-form,
+.booking-form:before,
+.about-section .image-column .inner-column .image-3 img,
+.team-block .inner-box,
+.social-icon-two li a,
+.about-section-seven .fun-fact-two .fact-counter,
+.counter-block-two .inner-box .icon-box:before,
+.service-block-three .inner-box .content,
+.accordion-box .block .acc-btn {
+  border-color: var(--dark-color2) !important;
+}
+
+.process-block-two .inner-box::before,
+.header-style-two .header-lower {
+  border-bottom-color: var(--dark-color2);
+}
+
+.bg-dark-color3 {
+  background-color: var(--dark-color3);
+}
+
+.bg-dark-color4 {
+  background-color: var(--dark-color4);
+}
+
+.list-style-one li,
+.main-header .header-top .inner-container .top-left .list-style-one li a,
+.header-style-two .sticky-header-style-two .navigation li a {
+  color: var(--text-color);
+}
+
+.mobile-nav-toggler,
+.sticky-header .mobile-nav-toggler,
+.main-menu .navigation > li.current > a,
+.sticky-header .main-menu .navigation > li.current > a,
+.sticky-header .main-menu .navigation > li:hover > a,
+.sticky-header .main-menu .navigation > li > a,
+.header-style-one .header-lower.style-light .main-box .main-menu .navigation > li > a,
+.header-style-two .header-lower .main-box .main-menu .navigation > li > a,
+.main-header .ui-btn,
+.sec-title h2,
+.team-block .inner-box .content .name,
+.counter-block-two .inner-box .icon-box .icon,
+.counter-block-two .inner-box .counter-one,
+.news-block .inner-box .content .title,
+.news-block .inner-box .content .post-meta li:last-child,
+.news-block .inner-box .content .post-meta li i,
+.blockquote-style-two,
+.about-section .content-column .inner-column .feature-block,
+.pricing-block .inner-box .price-name,
+.pricing-block .inner-box .city,
+.testimonial__item .info h4,
+.testimonial__review h2,
+.news-block-seven .inner-box .content .title a,
+.banner-section-three .content-box .title,
+.banner-section-three .content-box .title-top,
+.about-section-six .content-column .inner-column .bottom-box .info-btn strong,
+.about-section-six .content-column .inner-column .bottom-box .author-box .author-info .name,
+.work-block .inner-box .content .title,
+.process-block-two .title,
+.testimonial-block-four .inner-box .content .author-box .author-info .name,
+.pricing-block-three .inner-box .content .feature-list li i,
+.accordion-box.style-two .block .acc-btn,
+.accordion-box.style-two .block .acc-btn.active,
+.accordion-box.style-two .block .acc-btn .icon,
+.accordion-box.style-two .block .acc-btn.active .icon,
+.about-section-seven .image-column .info-box .taxi-count,
+.about-section-seven .skills .skill-item .skill-header .skill-title,
+.service-section-four .service-tab .tabs-header .service-tab-btns .tab-btn,
+.service-block-four .inner-box .content .car-name,
+.service-block-three .inner-box .content .title {
+  color: #fff;
+}
+
+.list-style-two li,
+.fun-fact-two.style-two .counter-block-two .inner-box .counter-text,
+.sec-title .text,
+.testimonial__review h5,
+.testimonial__review .rating-number,
+.banner-section-three .content-box .text,
+.about-section-six .content-column .inner-column .bottom-box .info-btn small,
+.about-section-six .content-column .inner-column .bottom-box .author-box .author-info .designation,
+.sec-title .sub-title.style-two,
+.about-section-seven .image-column .info-box .info-text,
+.counter-block-two .inner-box .counter-text,
+.service-block-four .inner-box .content .city {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.header-style-two-new .info-btn-two i.icon .bg-dark-text-light,
+.social-icon-two li a,
+.btn-style-two,
+.work-block .inner-box .icon,
+.booking-section-two .booking-tab .tab-btns .tab-btn,
+.map-info-block .inner-box .icon,
+.default-navs .owl-next,
+.default-navs .owl-prev,
+.service-block-three .inner-box .content .icon,
+.default-navs-two .owl-next,
+.default-navs-two .owl-prev,
+.play-btn .icon-triangle,
+.btn-style-three:before {
+  background-color: var(--theme-color-dark);
+  color: var(--theme-color-light);
+}
+
+.bg-light {
+  background-color: #fff;
+}
+
+.news-block .inner-box {
+  background-color: unset;
+}
+
+.counter-block .inner {
+  background-image: unset;
+}
+
+.opacity03,
+.booking-section.style-two .bg-shape1,
+.bg-pattern-3 {
+  opacity: 0.03;
+}
+
+.opacity1,
+.testimonial-section-four .bg-image {
+  opacity: 0.1;
+}
+
+.opacity15 {
+  opacity: 0.15;
+}
+
+.clients-carousel .slide-item img {
+  -webkit-filter: brightness(10);
+          filter: brightness(10);
+  opacity: 1;
+}
+
+.client-block img {
+  -webkit-filter: invert(1);
+          filter: invert(1);
+}
+
+.banner-section-two .slide-item .shape-image2 {
+  -webkit-filter: brightness(0.08);
+          filter: brightness(0.08);
+}

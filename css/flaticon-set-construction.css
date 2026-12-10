@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "flaticon";
+  src: url("../fonts/flaticon-set-construction.ttf") format("truetype"), 
+  url("../fonts/flaticon-set-construction.woff") format("woff"), 
+  url("../fonts/flaticon-set-construction.woff2") format("woff2"),
+    url("../fonts/flaticon-set-construction.eot") format("embedded-opentype"), 
+    url("../fonts/flaticon-set-construction.svg") format("svg");
+}
+
+.ff-cs {
+  font-family: "flaticon" !important;
+}
+
+i[class^="flaticon-"]:before,
+i[class*=" flaticon-"]:before {
+  font-family: flaticon !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.flaticon-helmet:before {
+  content: "\f101";
+}
+.flaticon-brickwall:before {
+  content: "\f102";
+}
+.flaticon-construction:before {
+  content: "\f103";
+}
+.flaticon-worker:before {
+  content: "\f104";
+}
+.flaticon-design:before {
+  content: "\f105";
+}
+.flaticon-building:before {
+  content: "\f106";
+}
+.flaticon-architecture:before {
+  content: "\f107";
+}
+.flaticon-construction-site:before {
+  content: "\f108";
+}
+.flaticon-excavator:before {
+  content: "\f109";
+}
+.flaticon-architect:before {
+  content: "\f10a";
+}
+.flaticon-wip:before {
+  content: "\f10b";
+}
+.flaticon-work-in-progress:before {
+  content: "\f10c";
+}
+.flaticon-buildings:before {
+  content: "\f10d";
+}
+.flaticon-supervision:before {
+  content: "\f10e";
+}
+.flaticon-workers:before {
+  content: "\f10f";
+}
+.flaticon-construction-1:before {
+  content: "\f110";
+}
+.flaticon-list:before {
+  content: "\f111";
+}
+.flaticon-construction-safety:before {
+  content: "\f112";
+}
+.flaticon-project:before {
+  content: "\f113";
+}
+.flaticon-building-construction:before {
+  content: "\f114";
+}
+.flaticon-traffic-barrier:before {
+  content: "\f115";
+}
+.flaticon-tools:before {
+  content: "\f116";
+}
+.flaticon-truck:before {
+  content: "\f117";
+}
+.flaticon-factory:before {
+  content: "\f118";
+}
+.flaticon-manufacture:before {
+  content: "\f119";
+}
+.flaticon-factory-1:before {
+  content: "\f11a";
+}
+.flaticon-infrastructure:before {
+  content: "\f11b";
+}
+.flaticon-improve:before {
+  content: "\f11c";
+}
+.flaticon-steel:before {
+  content: "\f11d";
+}
+.flaticon-oil-tank:before {
+  content: "\f11e";
+}
+.flaticon-wrench:before {
+  content: "\f11f";
+}
+.flaticon-manufacturing:before {
+  content: "\f120";
+}
+.flaticon-performance:before {
+  content: "\f121";
+}
+.flaticon-maintenance:before {
+  content: "\f122";
+}
+.flaticon-equipment:before {
+  content: "\f123";
+}
