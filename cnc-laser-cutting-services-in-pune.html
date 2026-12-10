@@ -921,20 +921,21 @@
     <div class="footer-bottom">
         <div class="auto-container">
             <div class="inner-container">
-                <div class="copyright-text">© Copyright 2025. <a href="index.php">Akhilesh Industries
+                <div class="copyright-text">© Copyright <span id="copyright-year">2026</span>. <a href="index.php">Akhilesh Industries
                     </a>
                     All Rights
                     Reserved.
                 </div>
+                <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+                <!-- Developer credit hidden on request:
                 <ul class="footer-nav">
                     <li>
                         <div class="copyright-text">Designed &amp; Developed By: <a href="https://www.weblinkservices.net/" aria-label="Weblink Services">
                                 <img loading="lazy" decoding="async" alt="Weblink Services" src="images/background/weblink.png" width="100px;"></a>
                         </div>
-
                     </li>
-
                 </ul>
+                -->
             </div>
         </div>
     </div>
