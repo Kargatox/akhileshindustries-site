@@ -12,6 +12,7 @@
     var view = $('#view');
     var sb = null;
     var currentUser = null;
+    var extraRoutes = {}; // screens added by other admin scripts (content.js: gallery, blog)
 
     // ── Helpers ────────────────────────────────────────────────────────────
     var esc = function (value) {
@@ -136,6 +137,7 @@
         view.innerHTML = '<div class="loading">Loading…</div>';
         if (parts[0] === 'leads' && parts[1]) return renderLead(parts[1]).catch(fail);
         if (parts[0] === 'leads') return renderLeads().catch(fail);
+        if (extraRoutes[parts[0]]) return extraRoutes[parts[0]](parts.slice(1)).catch(fail);
         renderDashboard().catch(fail);
     };
 
@@ -471,6 +473,17 @@
         showAuth();
     };
 
+    // Shared helpers for content.js (gallery and blog screens).
+    window.AdminApp = {
+        addRoute: function (name, render) { extraRoutes[name] = render; },
+        client: function () { return sb; },
+        user: function () { return currentUser; },
+        view: view, esc: esc, toast: toast, fail: fail, busy: busy, formatDate: formatDate,
+    };
+
     window.addEventListener('hashchange', route);
-    start().catch(function (error) { fail(error); showAuth(); });
+    // Start after all admin scripts (content.js adds the gallery and blog screens) have loaded.
+    document.addEventListener('DOMContentLoaded', function () {
+        start().catch(function (error) { fail(error); showAuth(); });
+    });
 })();

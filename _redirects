@@ -1,24 +1,38 @@
 # Old PHP URLs keep working: served from the static .html file (200 = rewrite, URL unchanged)
 /index.php  /index.html  200
 /about.php  /about.html  200
+/aluminium-laser-cutting-services-in-pune.php  /aluminium-laser-cutting-services-in-pune.html  200
 /angle-laser-cutting-services-in-pune.php  /angle-laser-cutting-services-in-pune.html  200
+/automotive-sheet-metal-components.php  /automotive-sheet-metal-components.html  200
 /bending.php  /bending.html  200
+/careers.php  /careers.html  200
 /channel-laser-cutting-services-in-pune.php  /channel-laser-cutting-services-in-pune.html  200
 /cnc-laser-cutting-services-in-pune.php  /cnc-laser-cutting-services-in-pune.html  200
 /contact.php  /contact.html  200
 /fabrication.php  /fabrication.html  200
+/faq.php  /faq.html  200
 /gallery.php  /gallery.html  200
+/industries.php  /industries.html  200
+/infrastructure.php  /infrastructure.html  200
+/laser-cutting-services-in-bhosari-pcmc.php  /laser-cutting-services-in-bhosari-pcmc.html  200
+/laser-cutting-services-in-chakan.php  /laser-cutting-services-in-chakan.html  200
 /laser-sheet-metal-cutting-2kw.php  /laser-sheet-metal-cutting-2kw.html  200
 /laser-sheet-metal-cutting-6kw.php  /laser-sheet-metal-cutting-6kw.html  200
 /laser-tube-cutting.php  /laser-tube-cutting.html  200
 /mild-steel-laser-cutting-services-in-pune.php  /mild-steel-laser-cutting-services-in-pune.html  200
 /pipe-laser-cutting-services-in-pune.php  /pipe-laser-cutting-services-in-pune.html  200
+/privacy-policy.php  /privacy-policy.html  200
 /rectangle-tube-laser-cutting-services-in-pune.php  /rectangle-tube-laser-cutting-services-in-pune.html  200
 /sheet-metal-laser-cutting-in-pune.php  /sheet-metal-laser-cutting-in-pune.html  200
 /square-tube-laser-cutting-services-in-pune.php  /square-tube-laser-cutting-services-in-pune.html  200
 /stainless-steel-laser-cutting-services-in-pune.php  /stainless-steel-laser-cutting-services-in-pune.html  200
+/terms-and-conditions.php  /terms-and-conditions.html  200
 /tube-laser-cutting-in-pune.php  /tube-laser-cutting-in-pune.html  200
 /clients.php  /  301
+# Blog pages are rendered by netlify/functions/blog.js from the posts in Supabase
+/blog  /.netlify/functions/blog  200
+/blog/*  /.netlify/functions/blog/:splat  200
+/sitemap-blog.xml  /.netlify/functions/blog/sitemap.xml  200
 # Server code and package files are not web pages
 /netlify/*  /404.html  404!
 /package.json  /404.html  404!

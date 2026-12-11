@@ -25663,3 +25663,7 @@ thead {
 @media (max-width: 767px) {
   .modal-overlay .modal-content-wrapper { right: 16px; left: 16px; width: auto; max-width: none; bottom: 72px; max-height: calc(100vh - 100px); }
 }
+
+/* Banner titles that wrap to two lines must not overlap (site-wide fix). */
+.page-title .title { line-height: 1.15; }
+@media (max-width: 767px) { .page-title .title { font-size: 40px; } }

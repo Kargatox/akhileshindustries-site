@@ -1,6 +1,6 @@
 /*
  * Sends website enquiries to our own Netlify Function, which emails them via SMTP.
- * Handles the Contact page form (#form1) and the "Get a Quote" form (.quote-form);
+ * Handles the Contact page form (#form1), the "Get a Quote" form (.quote-form) and the Careers form (.careers-form);
  * the WhatsApp popups call window.submitEnquiry() from footer.php.
  */
 (function () {
@@ -74,10 +74,11 @@
     document.addEventListener('submit', function (event) {
         var form = event.target;
         var isContact = form.id === 'form1';
-        if (event.defaultPrevented || (!isContact && !form.classList.contains('quote-form'))) return;
+        var isCareers = form.classList.contains('careers-form');
+        if (event.defaultPrevented || (!isContact && !isCareers && !form.classList.contains('quote-form'))) return;
         event.preventDefault();
         setBusy(form, true);
-        window.submitEnquiry(form, isContact ? 'Contact page' : quoteSource())
+        window.submitEnquiry(form, isContact ? 'Contact page' : isCareers ? 'Careers' : quoteSource())
             .then(function (reply) {
                 notify(true, reply.message);
                 form.reset();
