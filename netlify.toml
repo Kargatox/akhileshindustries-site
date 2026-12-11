@@ -1,6 +1,10 @@
 [build]
   publish = "."
 
+# The Supabase project URL is public (the admin page needs it); real secrets are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
+
 # Enquiry email function (netlify/functions/enquiry.js). SMTP settings live in Netlify environment variables.
 [functions]
   directory = "netlify/functions"
