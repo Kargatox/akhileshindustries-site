@@ -6,6 +6,10 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Keeps the free Supabase (CRM) project awake.
+[functions."keepalive"]
+  schedule = "@daily"
+
 
 [[headers]]
   for = "/*"

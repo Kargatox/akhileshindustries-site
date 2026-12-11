@@ -1,11 +1,16 @@
-// Netlify Function: receives website enquiries (Contact, Quote and WhatsApp forms) and emails them.
-// Settings (Netlify → Project configuration → Environment variables):
-//   SMTP_USER   sending Gmail address, e.g. kargatox@gmail.com            (required)
-//   SMTP_PASS   Gmail App Password (16 letters, not the normal password)   (required)
+// Netlify Function: receives website enquiries (Contact, Quote, WhatsApp and Careers forms),
+// saves each one as a lead in the CRM (Supabase) and emails it.
+// Settings (Netlify → Keys and secrets):
+//   SMTP_USER   sending Gmail address, e.g. kargatox@gmail.com            (required for email)
+//   SMTP_PASS   Gmail App Password (16 letters, not the normal password)   (required for email)
 //   MAIL_TO     who receives enquiries      (default akhiind66@gmail.com)
 //   MAIL_COPY   hidden copy for counting    (default kargatox@gmail.com)
 //   SMTP_HOST / SMTP_PORT   only if not Gmail (default smtp.gmail.com : 465)
+//   SUPABASE_URL / SUPABASE_SERVICE_KEY   CRM database (see netlify/lib/supabase.js); optional
+//   SITE_URL    for the "Open in admin" link (default https://www.akhileshindustries.com)
+// An enquiry counts as received if it was saved OR emailed, so one failing never loses a lead.
 const nodemailer = require('nodemailer');
+const db = require('../lib/supabase');
 
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const ALLOWED_FILE_TYPES = ['pdf', 'dxf', 'dwg', 'jpg', 'jpeg', 'png'];
@@ -60,11 +65,47 @@ const readAttachment = (file) => {
     return { filename: name, content };
 };
 
-const buildEmail = (enquiry, attachment) => {
+const CONTENT_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+
+// Saves the lead (and drawing) in the CRM. Returns the lead id, or null if the CRM is off or failed.
+const saveLead = async (enquiry, attachment) => {
+    if (!db.isConfigured()) return null;
+    try {
+        const lead = await db.insert('leads', {
+            name: enquiry.name,
+            phone: enquiry.mobile,
+            email: enquiry.email || null,
+            city: enquiry.city || null,
+            service: enquiry.service || null,
+            message: enquiry.message || null,
+            source: enquiry.source,
+            page: enquiry.page || null,
+        });
+        if (attachment) {
+            try {
+                const drawingPath = `${lead.id}/${attachment.filename}`;
+                const extension = attachment.filename.split('.').pop().toLowerCase();
+                await db.uploadFile('drawings', drawingPath, attachment.content, CONTENT_TYPES[extension]);
+                await db.update('leads', lead.id, { drawing_path: drawingPath });
+            } catch (error) {
+                console.error('Lead saved, drawing upload failed:', error.message); // still attached to the email
+            }
+        }
+        return lead.id;
+    } catch (error) {
+        console.error('Saving lead failed:', error.message);
+        return null;
+    }
+};
+
+const adminLink = (leadId) => `${(process.env.SITE_URL || 'https://www.akhileshindustries.com').replace(/\/+$/, '')}/admin/#/leads/${leadId}`;
+
+const buildEmail = (enquiry, attachment, leadId) => {
     const rows = FIELD_LABELS.filter(([key]) => enquiry[key]);
     const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
     const text = rows.map(([key, label]) => `${label}: ${enquiry[key]}`)
-        .concat(attachment ? [`Drawing: ${attachment.filename} (attached)`] : [], [`Form: ${enquiry.source}`, `Page: ${enquiry.page}`, `Received: ${submittedAt}`])
+        .concat(attachment ? [`Drawing: ${attachment.filename} (attached)`] : [], [`Form: ${enquiry.source}`, `Page: ${enquiry.page}`, `Received: ${submittedAt}`],
+            leadId ? [`Open in admin: ${adminLink(leadId)}`] : [])
         .join('\n');
     const htmlRows = rows.map(([key, label]) =>
         `<tr><th align="left" style="padding:6px 12px;background:#f4f4f4;border:1px solid #ddd">${label}</th>` +
@@ -73,7 +114,8 @@ const buildEmail = (enquiry, attachment) => {
 <table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${htmlRows}
 ${attachment ? `<tr><th align="left" style="padding:6px 12px;background:#f4f4f4;border:1px solid #ddd">Drawing</th><td style="padding:6px 12px;border:1px solid #ddd">${escapeHtml(attachment.filename)} (attached)</td></tr>` : ''}
 </table>
-<p style="color:#666;font-size:12px">Form: ${escapeHtml(enquiry.source)}<br>Page: ${escapeHtml(enquiry.page)}<br>Received: ${submittedAt}</p>`;
+<p style="color:#666;font-size:12px">Form: ${escapeHtml(enquiry.source)}<br>Page: ${escapeHtml(enquiry.page)}<br>Received: ${submittedAt}</p>
+${leadId ? `<p><a href="${adminLink(leadId)}" style="display:inline-block;padding:8px 16px;background:#f4b400;color:#111;text-decoration:none;border-radius:4px;font-family:Arial,sans-serif">Open lead in admin panel</a></p>` : ''}`;
     return { text, html };
 };
 
@@ -112,13 +154,22 @@ exports.handler = async (event) => {
         return reply(400, 'error', error.message);
     }
 
+    const leadId = await saveLead(enquiry, attachment);
+    const emailed = await sendEmail(enquiry, attachment, leadId);
+
+    if (!leadId && !emailed) return reply(502, 'error', 'Sorry, the enquiry could not be sent right now. Please call +91 9763494882.');
+    return reply(200, 'success', 'Thank you! Your enquiry has been sent. We will contact you soon.');
+};
+
+// Returns true if the email was sent.
+const sendEmail = async (enquiry, attachment, leadId) => {
     const sender = process.env.SMTP_USER;
     if (!sender || (!process.env.SMTP_PASS && process.env.MAIL_DRY_RUN !== '1')) {
         console.error('Enquiry email not configured: set SMTP_USER and SMTP_PASS in Netlify environment variables.');
-        return reply(500, 'error', 'Sorry, the enquiry could not be sent right now. Please call +91 9763494882.');
+        return false;
     }
 
-    const { text, html } = buildEmail(enquiry, attachment);
+    const { text, html } = buildEmail(enquiry, attachment, leadId);
     try {
         const info = await createTransport().sendMail({
             from: `"Akhilesh Industries Website" <${sender}>`,
@@ -133,8 +184,7 @@ exports.handler = async (event) => {
         if (process.env.MAIL_DRY_RUN === '1') console.log('DRY RUN email:', info.message);
     } catch (error) {
         console.error('Enquiry email failed:', error.message);
-        return reply(502, 'error', 'Sorry, the enquiry could not be sent right now. Please call +91 9763494882.');
+        return false;
     }
-
-    return reply(200, 'success', 'Thank you! Your enquiry has been sent. We will contact you soon.');
+    return true;
 };
