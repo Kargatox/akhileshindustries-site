@@ -1,6 +1,12 @@
 [build]
   publish = "."
 
+# Enquiry email function (netlify/functions/enquiry.js). SMTP settings live in Netlify environment variables.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+
 [[headers]]
   for = "/*"
   [headers.values]

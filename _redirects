@@ -19,3 +19,7 @@
 /stainless-steel-laser-cutting-services-in-pune.php  /stainless-steel-laser-cutting-services-in-pune.html  200
 /tube-laser-cutting-in-pune.php  /tube-laser-cutting-in-pune.html  200
 /clients.php  /  301
+# Server code and package files are not web pages
+/netlify/*  /404.html  404!
+/package.json  /404.html  404!
+/package-lock.json  /404.html  404!

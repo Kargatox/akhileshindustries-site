@@ -1,0 +1,8 @@
+{
+  "name": "akhileshindustries-site",
+  "private": true,
+  "description": "Akhilesh Industries website. The enquiry email function runs on Netlify.",
+  "dependencies": {
+    "nodemailer": "^10.6.6"
+  }
+}
