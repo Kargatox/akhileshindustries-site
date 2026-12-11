@@ -3,7 +3,7 @@
 // Settings (Netlify → Keys and secrets):
 //   SMTP_USER   sending Gmail address, e.g. kargatox@gmail.com            (required for email)
 //   SMTP_PASS   Gmail App Password (16 letters, not the normal password)   (required for email)
-//   MAIL_TO     who receives enquiries      (default akhiind66@gmail.com)
+//   MAIL_TO     who receives enquiries, comma-separated (default akhiind66@gmail.com, enquiry@akhileshindustries.com)
 //   MAIL_COPY   hidden copy for counting    (default kargatox@gmail.com)
 //   SMTP_HOST / SMTP_PORT   only if not Gmail (default smtp.gmail.com : 465)
 //   SUPABASE_URL / SUPABASE_SERVICE_KEY   CRM database (see netlify/lib/supabase.js); optional
@@ -173,7 +173,7 @@ const sendEmail = async (enquiry, attachment, leadId) => {
     try {
         const info = await createTransport().sendMail({
             from: `"Akhilesh Industries Website" <${sender}>`,
-            to: process.env.MAIL_TO || 'akhiind66@gmail.com',
+            to: process.env.MAIL_TO || 'akhiind66@gmail.com, enquiry@akhileshindustries.com',
             bcc: process.env.MAIL_COPY || 'kargatox@gmail.com',
             replyTo: enquiry.email ? `"${enquiry.name.replace(/"/g, '')}" <${enquiry.email}>` : undefined,
             subject: `Website Enquiry – ${enquiry.source} – ${enquiry.name}`,
