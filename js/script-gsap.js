@@ -4,53 +4,25 @@
     setTimeout(function() {
         gsap.registerPlugin(ScrollTrigger);
 
-
-        // animation1
-        var tm_gsap_animation1 = gsap.timeline({
-
-            scrollTrigger: {
-            animation: tm_gsap_animation1,
-            trigger: '.tm-gsap-move-animation1',
-            start: "top 95%",
-            end: "top -50%",
-            scrub: 4,
-            toggleActions: "play reverse play reverse",
-            markers: false
-            }
+        // Only animate elements that exist on this page (otherwise GSAP logs "target not found").
+        var moveAnimations = [
+            { selector: '.tm-gsap-move-animation1', start: "top 95%", scrub: 4, from: { xPercent: 50 } },
+            { selector: '.tm-gsap-move-animation2', start: "top 150%", scrub: 3, from: { xPercent: 50, yPercent: -10, scale: .3 } },
+            { selector: '.tm-gsap-move-animation3', start: "top 150%", scrub: 3, from: { xPercent: 70, yPercent: -50, scale: .3, rotate: -20, opacity: 0.3 } }
+        ];
+        moveAnimations.forEach(function (anim) {
+            if (!document.querySelector(anim.selector)) return;
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: anim.selector,
+                    start: anim.start,
+                    end: "top -50%",
+                    scrub: anim.scrub,
+                    toggleActions: "play reverse play reverse",
+                    markers: false
+                }
+            }).from(anim.selector, anim.from, "<=.5");
         });
-        tm_gsap_animation1.from(".tm-gsap-move-animation1", { xPercent: 50, });
-
-
-        // animation2
-        var tm_gsap_animation2 = gsap.timeline({
-
-            scrollTrigger: {
-                animation: tm_gsap_animation2,
-                trigger: '.tm-gsap-move-animation2',
-                start: "top 150%",
-                end: "top -50%",
-                scrub: 3,
-                toggleActions: "play reverse play reverse",
-                markers: false
-            }
-        });
-        tm_gsap_animation2.from(".tm-gsap-move-animation2", { xPercent: 50, yPercent: -10, scale: .3 }, "<=.5");
-
-
-
-        // animation3
-        var tm_gsap_animation3 = gsap.timeline({
-            scrollTrigger: {
-            animation: tm_gsap_animation3,
-            trigger: '.tm-gsap-move-animation3',
-            start: "top 150%",
-            end: "top -50%",
-            scrub: 3,
-            toggleActions: "play reverse play reverse",
-            markers: false
-            }
-        });
-        tm_gsap_animation3.from(".tm-gsap-move-animation3", { xPercent: 70, yPercent: -50, scale: .3, rotate: -20, opacity: 0.3 }, "<=.5");
 
     }, 2300);
 
@@ -142,6 +114,7 @@
 
     gsap.utils.toArray(".tm-gsap-img-parallax").forEach(function(container) {
       let image = container.querySelector("img");
+      if (!image) return;
 
       let tl = gsap.timeline({
           scrollTrigger: {
