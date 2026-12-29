@@ -4,15 +4,15 @@
  * the WhatsApp popups call window.submitEnquiry() from footer.php.
  */
 (function () {
-    var ENDPOINT = '/.netlify/functions/enquiry';
-    var MAX_FILE_BYTES = 4 * 1024 * 1024;
+    var ENDPOINT = '/.netlify/functions/enquiry'; // rewritten to /api/enquiry by vercel.json
+    var MAX_FILE_BYTES = 3 * 1024 * 1024;
     var SKIP_FIELDS = ['submit', 'file'];
 
     var readFile = function (input) {
         return new Promise(function (resolve, reject) {
             var file = input && input.files && input.files[0];
             if (!file) return resolve(null);
-            if (file.size > MAX_FILE_BYTES) return reject(new Error('Drawing is too large (max 4 MB). Please email it to akhiind66@gmail.com instead.'));
+            if (file.size > MAX_FILE_BYTES) return reject(new Error('Drawing is too large (max 3 MB). Please email it to akhiind66@gmail.com instead.'));
             var reader = new FileReader();
             reader.onload = function () { resolve({ name: file.name, content: String(reader.result).split(',')[1] }); };
             reader.onerror = function () { reject(new Error('Could not read the drawing file.')); };

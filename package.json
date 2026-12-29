@@ -1,7 +1,10 @@
 {
   "name": "akhileshindustries-site",
   "private": true,
-  "description": "Akhilesh Industries website. The enquiry email function runs on Netlify.",
+  "description": "Akhilesh Industries website. The enquiry email, blog and keep-alive functions run on Vercel.",
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
     "nodemailer": "^10.6.6"
   }
