@@ -1,0 +1,115 @@
+{
+  "rewrites": [
+    {
+      "source": "/index.php",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about.php",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/angle-laser-cutting-services-in-pune.php",
+      "destination": "/angle-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/automotive-sheet-metal-components.php",
+      "destination": "/automotive-sheet-metal-components.html"
+    },
+    {
+      "source": "/bending.php",
+      "destination": "/bending.html"
+    },
+    {
+      "source": "/careers.php",
+      "destination": "/careers.html"
+    },
+    {
+      "source": "/channel-laser-cutting-services-in-pune.php",
+      "destination": "/channel-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/cnc-laser-cutting-services-in-pune.php",
+      "destination": "/cnc-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/fabrication.php",
+      "destination": "/fabrication.html"
+    },
+    {
+      "source": "/faq.php",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/gallery.php",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/industries.php",
+      "destination": "/industries.html"
+    },
+    {
+      "source": "/infrastructure.php",
+      "destination": "/infrastructure.html"
+    },
+    {
+      "source": "/laser-sheet-metal-cutting-2kw.php",
+      "destination": "/laser-sheet-metal-cutting-2kw.html"
+    },
+    {
+      "source": "/laser-sheet-metal-cutting-6kw.php",
+      "destination": "/laser-sheet-metal-cutting-6kw.html"
+    },
+    {
+      "source": "/laser-tube-cutting.php",
+      "destination": "/laser-tube-cutting.html"
+    },
+    {
+      "source": "/mild-steel-laser-cutting-services-in-pune.php",
+      "destination": "/mild-steel-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/pipe-laser-cutting-services-in-pune.php",
+      "destination": "/pipe-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/rectangle-tube-laser-cutting-services-in-pune.php",
+      "destination": "/rectangle-tube-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/sheet-metal-laser-cutting-in-pune.php",
+      "destination": "/sheet-metal-laser-cutting-in-pune.html"
+    },
+    {
+      "source": "/square-tube-laser-cutting-services-in-pune.php",
+      "destination": "/square-tube-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/stainless-steel-laser-cutting-services-in-pune.php",
+      "destination": "/stainless-steel-laser-cutting-services-in-pune.html"
+    },
+    {
+      "source": "/terms-and-conditions.php",
+      "destination": "/terms-and-conditions.html"
+    },
+    {
+      "source": "/tube-laser-cutting-in-pune.php",
+      "destination": "/tube-laser-cutting-in-pune.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/clients.php",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
